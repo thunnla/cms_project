@@ -1,0 +1,13 @@
+{
+    "name": "monorepo",
+    "private": true,
+    "workspaces": [
+        "app/*"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev --workspace=api\" \"npm run dev --workspace=web\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1"
+    }
+}

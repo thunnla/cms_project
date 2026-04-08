@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>movi_test</title>
+    <script>
+      (() => {
+        const storageKey = 'theme-storage';
+        let theme = 'light';
+
+        try {
+          const storedTheme = localStorage.getItem(storageKey);
+          if (storedTheme) {
+            const parsedTheme = JSON.parse(storedTheme);
+            const persistedTheme = parsedTheme?.state?.theme;
+
+            if (persistedTheme === 'dark' || persistedTheme === 'light') {
+              theme = persistedTheme;
+            }
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch {
+          theme = 'light';
+        }
+
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

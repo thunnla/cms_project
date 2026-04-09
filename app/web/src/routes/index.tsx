@@ -20,6 +20,22 @@ const routes = createBrowserRouter([
                 path: '/login',
                 element: <LoginPage />
             },
+            {
+                path: '/about',
+                element: <div>About</div>
+            },
+            {
+                path: '/blog',
+                element: <div>Blog</div>
+            },
+            {
+                path: '/blog/:id',
+                element: <div>Blog Detail</div>
+            },
+            {
+                path: '/contact',
+                element: <div>Contact</div>
+            },
 
             // Special route
             {
@@ -35,6 +51,18 @@ const routes = createBrowserRouter([
             {
                 path: '',
                 element: <DashboardPage />
+            },
+            {
+                path: '/admin/blogs',
+                element: <div>Blogs</div>
+            },
+            {
+                path: '/admin/posts',
+                element: <div>Posts</div>
+            },
+            {
+                path: '/admin/users',
+                element: <div>Users</div>
             }
         ]
     }

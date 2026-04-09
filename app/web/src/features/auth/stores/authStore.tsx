@@ -1,14 +1,5 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-type AuthState = {
-    isAuthenticated: boolean;
-    accessToken: string | null;
-    refreshToken: string | null;
-    user: any;
-    login: (accessToken: string, refreshToken: string, user: any) => void;
-    logout: () => void;
-    refreshTokens: (accessToken: string, refreshToken: string) => void;
-}
 
 const authStore = create(persist(set => ({
     isAuthenticated: false,
